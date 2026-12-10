@@ -1,0 +1,31 @@
+base_local_planner: sst_star_local_planner/SSTStarPlanner
+base_global_planner: navfn/NavfnROS
+controller_frequency: 2.0
+planner_frequency: 0.5
+recovery_behavior_enabled: false
+clearing_rotation_allowed: false
+controller_patience: 60.0
+global_costmap:
+  global_frame: map
+  robot_base_frame: base_link
+  update_frequency: 1.0
+  publish_frequency: 1.0
+  static_map: true
+  plugins:
+    - {name: static_layer, type: "costmap_2d::StaticLayer"}
+    - {name: inflation_layer, type: "costmap_2d::InflationLayer"}
+  inflation_layer: {inflation_radius: 0.4}
+local_costmap:
+  global_frame: map
+  robot_base_frame: base_link
+  update_frequency: 2.0
+  publish_frequency: 2.0
+  rolling_window: true
+  width: 32.0
+  height: 32.0
+  resolution: 0.05
+SSTStarPlanner:
+  goal_tolerance: 0.3
+  N: 2000
+  min_radius: 2.0
+  max_length: 0.5

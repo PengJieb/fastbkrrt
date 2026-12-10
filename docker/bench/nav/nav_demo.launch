@@ -1,0 +1,12 @@
+<launch>
+  <env name="PYTHONUNBUFFERED" value="1"/>
+  <arg name="map" default="/tmp/nav_map/map.yaml"/>
+  <node pkg="map_server" type="map_server" name="map_server" args="$(arg map)"/>
+  <node pkg="tf2_ros" type="static_transform_publisher" name="map_odom" args="0 0 0 0 0 0 map odom"/>
+  <node pkg="move_base" type="move_base" name="move_base" output="screen">
+    <rosparam file="$(find fastbkrrt_bench)/nav/costmap_common.yaml" command="load" ns="global_costmap"/>
+    <rosparam file="$(find fastbkrrt_bench)/nav/costmap_common.yaml" command="load" ns="local_costmap"/>
+    <rosparam file="$(find fastbkrrt_bench)/nav/move_base.yaml" command="load"/>
+  </node>
+  <node pkg="fastbkrrt_bench" type="nav_check.py" name="nav_check" output="screen" required="true"/>
+</launch>
